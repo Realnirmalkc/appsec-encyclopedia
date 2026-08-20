@@ -1,0 +1,141 @@
+site_name: appsec-encyclopedia
+site_description: The definitive application security reference — vulnerabilities, AI security workflows, and secure coding patterns
+site_author: Realnirmalkc
+site_url: https://learn.appsec-encyclopedia.pages.dev
+repo_url: https://github.com/Realnirmalkc/appsec-encyclopedia
+repo_name: Realnirmalkc/appsec-encyclopedia
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      slugify: !!python/name:pymdownx.slugs.slugify
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\.]+'
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+  - minify:
+      minify_html: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Realnirmalkc
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/Realnirmalkc
+  analytics:
+    provider: google
+    property: G-XXXXXXXXXX
+  consent:
+    title: Cookie consent
+    description: >-
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+  generator: false
+
+nav:
+  - ABOUT: ABOUT.html
+  - foundations:
+    - 01 Mental Models: 01-foundations/01-mental-models.html
+    - 02 Threat Modeling: 01-foundations/02-threat-modeling.html
+    - 03 Secure Defaults: 01-foundations/03-secure-defaults.html
+    - 04 Ai Assisted Sec: 01-foundations/04-ai-assisted-sec.html
+  - vulnerability classes:
+    - Broken Access Control: 02-vulnerability-classes/broken-access-control.html
+    - Broken Auth: 02-vulnerability-classes/broken-auth.html
+    - Crypto Failures: 02-vulnerability-classes/crypto-failures.html
+    - Command Injection: 02-vulnerability-classes/injection/command-injection.html
+    - Prompt Injection: 02-vulnerability-classes/injection/prompt-injection.html
+    - Sql Injection: 02-vulnerability-classes/injection/sql-injection.html
+    - Xss: 02-vulnerability-classes/injection/xss.html
+    - Insecure Design: 02-vulnerability-classes/insecure-design.html
+    - Logging Monitoring: 02-vulnerability-classes/logging-monitoring.html
+    - Security Misconfig: 02-vulnerability-classes/security-misconfig.html
+    - Ssrf: 02-vulnerability-classes/ssrf.html
+    - Vulnerable Components: 02-vulnerability-classes/vulnerable-components.html
+  - language frameworks:
+    - Dotnet: 03-language-frameworks/dotnet.html
+    - Go: 03-language-frameworks/go.html
+    - Java Kotlin: 03-language-frameworks/java-kotlin.html
+    - Javascript Typescript: 03-language-frameworks/javascript-typescript.html
+    - Php: 03-language-frameworks/php.html
+    - Python: 03-language-frameworks/python.html
+  - ai security workflows:
+    - Code Review: 04-ai-security-workflows/prompt-library/code-review.html
+    - Incident Response: 04-ai-security-workflows/prompt-library/incident-response.html
+    - Penetration Testing: 04-ai-security-workflows/prompt-library/penetration-testing.html
+    - Secure Coding: 04-ai-security-workflows/prompt-library/secure-coding.html
+    - Threat Modeling: 04-ai-security-workflows/prompt-library/threat-modeling.html
+    - Vibe Coding Checklist: 04-ai-security-workflows/vibe-coding-checklist.html
+  - advanced topics:
+    - Api Security: 05-advanced-topics/api-security.html
+    - Cloud Native: 05-advanced-topics/cloud-native.html
+    - Compliance: 05-advanced-topics/compliance.html
+    - Mobile: 05-advanced-topics/mobile.html
+    - Supply Chain: 05-advanced-topics/supply-chain.html
+    - Zero Trust: 05-advanced-topics/zero-trust.html
+  - tools automation:
+    - Scanners: 06-tools-automation/scanners.html
+
+copyright: >
+  &copy; 2024 Realnirmalkc. Built with <a href="https://www.mkdocs.org/">MkDocs</a>
+  using the <a href="https://squidfunk.github.io/mkdocs-material/">Material</a> theme.
+  Content licensed under MIT.

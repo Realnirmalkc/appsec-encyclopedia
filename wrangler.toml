@@ -1,0 +1,51 @@
+# Cloudflare Pages Configuration
+# Deploy with: wrangler pages deploy site --project-name=appsec-encyclopedia
+
+name = "appsec-encyclopedia"
+compatibility_date = "2024-01-15"
+pages_build_output_dir = "site"
+
+# Custom domain (configure in Cloudflare dashboard)
+# routes = [
+#   { pattern = "learn.appsec-encyclopedia.pages.dev/*", zone_name = "yourdomain.com" }
+# ]
+
+# Environment variables (set in Cloudflare Pages dashboard)
+# [env.production.vars]
+# ANALYTICS_ID = "G-XXXXXXXXXX"
+
+# Headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    # CSP is set via middleware in mkdocs, but can also be set here:
+    # Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;"
+
+# Cache static assets aggressively
+[[headers]]
+  for = "/assets/**"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/search-index.json"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Redirects
+[[redirects]]
+  from = "/README"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/docs/*"
+  to = "/:splat"
+  status = 301

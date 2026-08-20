@@ -1,0 +1,149 @@
+/* Custom styles for appsec-encyclopedia */
+
+/* Subtle footer watermark */
+.md-footer-meta {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  padding: 1rem 0;
+  margin-top: 2rem;
+}
+
+.md-footer-meta .md-footer-copyright {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-footer-copyright .watermark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.md-footer-copyright .watermark:hover {
+  opacity: 1;
+}
+
+.md-footer-copyright .watermark svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+.md-footer-copyright .watermark a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.md-footer-copyright .watermark a:hover {
+  border-bottom-color: currentColor;
+}
+
+/* Hero badge on index only */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  background: var(--md-primary-fg-color--light);
+  color: var(--md-primary-bg-color);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Code block copy button enhancement */
+.md-content__button {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.md-content:hover .md-content__button {
+  opacity: 1;
+}
+
+/* Admonition icons */
+.md-typeset .admonition {
+  border-left-width: 4px;
+}
+
+.md-typeset .admonition.warning,
+.md-typeset .admonition.danger {
+  border-left-color: var(--md-admonition-color--warning);
+}
+
+.md-typeset .admonition.tip,
+.md-typeset .admonition.example {
+  border-left-color: var(--md-admonition-color--tip);
+}
+
+/* Table improvements */
+.md-typeset table:not([class]) {
+  font-size: 0.875rem;
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 600;
+  background: var(--md-default-bg-color--light);
+}
+
+/* Search highlight */
+.md-search-result__teaser mark {
+  background: var(--md-accent-fg-color--transparent);
+  padding: 0 0.125rem;
+  border-radius: 0.125rem;
+}
+
+/* Diff highlighting in code blocks */
+.highlight .gd { background: #ffeef0; }
+.highlight .gi { background: #f0fff4; }
+.highlight .gu { background: #fff5eb; }
+
+/* Inline code */
+.md-typeset code {
+  font-size: 0.875em;
+  padding: 0.125em 0.375em;
+  border-radius: 0.25rem;
+  background: var(--md-code-bg-color);
+}
+
+/* Tabs */
+.md-typeset .tabbed-set {
+  margin: 1.5rem 0;
+}
+
+.md-typeset .tabbed-labels {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .tabbed-label {
+  font-weight: 500;
+  color: var(--md-default-fg-color--light);
+  transition: color 0.2s ease;
+}
+
+.md-typeset .tabbed-label:hover,
+.md-typeset input:checked + .tabbed-label {
+  color: var(--md-primary-fg-color);
+}
+
+/* Mermaid diagrams */
+.mermaid {
+  background: var(--md-code-bg-color);
+  padding: 1rem;
+  border-radius: 0.375rem;
+  overflow-x: auto;
+}
+
+/* Print styles */
+@media print {
+  .md-footer-meta .watermark {
+    opacity: 0.4;
+  }
+}

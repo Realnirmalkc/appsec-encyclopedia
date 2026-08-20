@@ -1,0 +1,164 @@
+{
+  "id": "PROMPT-CODE-REVIEW-2024-0001",
+  "name": "Comprehensive Security Code Review",
+  "category": "code-review",
+  "subcategory": "general",
+  "prompt": "You are a senior application security engineer. Review this diff for security vulnerabilities.\n\nContext:\n- Framework: {{framework}}\n- Auth: {{auth_model}}\n- Data sensitivity: {{data_sensitivity}}\n- Recent threats: {{recent_threats}}\n\nFocus on:\n1. Injection (SQL, command, LDAP, XSS, prompt injection)\n2. Authorization bypass (IDOR, missing checks, privilege escalation)\n3. Cryptographic failures (weak algos, hardcoded keys, improper IV)\n4. Secrets exposure (logs, error messages, client-side)\n5. Insecure deserialization / unsafe reflection\n6. Path traversal / SSRF\n7. Race conditions / TOCTOU\n8. Denial of service (unbounded loops, large allocations, regex DoS)\n\nFor each finding:\n- Severity: Critical/High/Medium/Low\n- File:line\n- Issue: One sentence\n- Exploit scenario: Concrete steps\n- Fix: Code snippet\n- Test case: How to verify fix\n\nOutput as JSON array. No prose. If no issues, return [].",
+  "use_case": "review",
+  "context_requirements": [
+    "framework",
+    "auth_model",
+    "data_sensitivity",
+    "recent_threats"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "diff": {
+        "type": "string"
+      },
+      "framework": {
+        "type": "string"
+      },
+      "auth_model": {
+        "type": "string"
+      },
+      "data_sensitivity": {
+        "type": "string"
+      },
+      "recent_threats": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "diff"
+    ]
+  },
+  "output_schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": [
+        "severity",
+        "file",
+        "line",
+        "issue",
+        "exploit",
+        "fix",
+        "test"
+      ],
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": [
+            "Critical",
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "issue": {
+          "type": "string"
+        },
+        "exploit": {
+          "type": "string"
+        },
+        "fix": {
+          "type": "string"
+        },
+        "test": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "name": "SQL Injection in Login",
+      "input": {
+        "diff": "+    query = f\"SELECT * FROM users WHERE email = '{email}'\"",
+        "framework": "FastAPI",
+        "auth_model": "JWT",
+        "data_sensitivity": "PII",
+        "recent_threats": "SQLi in auth endpoints"
+      },
+      "expected_findings": [
+        {
+          "category": "injection-sql",
+          "severity": "critical",
+          "description": "String concatenation in SQL query allows authentication bypass"
+        }
+      ]
+    },
+    {
+      "name": "Missing Authorization Check",
+      "input": {
+        "diff": "+    def get_user_orders(user_id: str):\n+        return db.query(Order).filter(Order.user_id == user_id).all()",
+        "framework": "FastAPI",
+        "auth_model": "JWT with roles",
+        "data_sensitivity": "Financial",
+        "recent_threats": "IDOR attacks"
+      },
+      "expected_findings": [
+        {
+          "category": "broken-access-control",
+          "severity": "high",
+          "description": "No authorization check - user can access other users' orders"
+        }
+      ]
+    },
+    {
+      "name": "Secret in Logs",
+      "input": {
+        "diff": "+    logger.info(f\"Processing payment for user {user_id} with card {card_number}\")",
+        "framework": "Python",
+        "auth_model": "Session",
+        "data_sensitivity": "PCI",
+        "recent_threats": "Log leakage"
+      },
+      "expected_findings": [
+        {
+          "category": "secrets-exposure",
+          "severity": "high",
+          "description": "Credit card number logged in plaintext"
+        }
+      ]
+    }
+  ],
+  "model_recommendations": [
+    {
+      "model": "claude-3-opus",
+      "temperature": 0.1,
+      "max_tokens": 4000
+    },
+    {
+      "model": "gpt-4-turbo",
+      "temperature": 0.1,
+      "max_tokens": 4000
+    }
+  ],
+  "tags": [
+    "code-review",
+    "diff-analysis",
+    "security-audit",
+    "pr-review"
+  ],
+  "difficulty": "intermediate",
+  "version": 1,
+  "status": "production",
+  "created_at": "2024-01-15T10:00:00Z",
+  "updated_at": "2024-01-15T10:00:00Z",
+  "author": "appsec-encyclopedia",
+  "validation_results": {
+    "last_run": "2026-08-20T15:45:06.732Z",
+    "passed": 3,
+    "failed": 0,
+    "false_positive_rate": 0
+  }
+}

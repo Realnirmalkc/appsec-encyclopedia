@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vulnerability Record",
+  "type": "object",
+  "required": ["id", "title", "category", "severity", "description", "affected_patterns", "fix_pattern", "test_cases", "references", "tags", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^VULN-[A-Z0-9_-]+-\\d{4}-\\d{4}$",
+      "description": "Unique identifier: VULN-CATEGORY-YEAR-SEQ"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "injection-sql",
+        "injection-command",
+        "injection-xss",
+        "injection-prompt",
+        "injection-ldap",
+        "injection-xpath",
+        "broken-access-control",
+        "broken-authentication",
+        "crypto-failures",
+        "insecure-design",
+        "security-misconfiguration",
+        "vulnerable-components",
+        "logging-monitoring",
+        "ssrf",
+        "xxe",
+        "deserialization",
+        "path-traversal",
+        "rce"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "cvss_vector": {
+      "type": "string",
+      "pattern": "^CVSS:3\\.1/AV:[NALP]/AC:[LH]/PR:[UNLH]/UI:[NR]/S:[UC]/C:[HNL]/I:[HNL]/A:[HNL]$"
+    },
+    "cwe_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^CWE-\\d+$" }
+    },
+    "cve_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^CVE-\\d{4}-\\d+$" }
+    },
+    "description": {
+      "type": "string"
+    },
+    "affected_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["language", "pattern", "description"],
+        "properties": {
+          "language": { "type": "string" },
+          "pattern": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "fix_pattern": {
+      "type": "object",
+      "required": ["language", "code", "explanation"],
+      "properties": {
+        "language": { "type": "string" },
+        "code": { "type": "string" },
+        "explanation": { "type": "string" }
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "language", "code", "expected_result"],
+        "properties": {
+          "name": { "type": "string" },
+          "language": { "type": "string" },
+          "code": { "type": "string" },
+          "expected_result": { "type": "string", "enum": ["blocked", "safe", "error"] }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "type": { "type": "string", "enum": ["owasp", "portswigger", "cve", "blog", "paper", "tool"] }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["beginner", "intermediate", "advanced"]
+    },
+    "ai_prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "prompt", "use_case"],
+        "properties": {
+          "name": { "type": "string" },
+          "prompt": { "type": "string" },
+          "use_case": { "type": "string", "enum": ["generation", "review", "testing", "refactoring"] }
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "version": { "type": "integer", "minimum": 1 }
+  }
+}

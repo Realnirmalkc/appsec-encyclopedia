@@ -1,0 +1,38 @@
+{
+  "name": "appsec-encyclopedia",
+  "version": "1.0.0",
+  "description": "The definitive application security reference",
+  "private": true,
+  "scripts": {
+    "sync:cves": "tsx scripts/sync-cves.ts",
+    "validate:prompts": "tsx scripts/validate-prompts.ts",
+    "build:site": "tsx scripts/build-site.ts",
+    "validate:all": "npm run validate:schemas && npm run build:site",
+    "validate:schemas": "ajv validate -s data/vulnerabilities/schema.json -d \"data/vulnerabilities/VULN-*.json\" -c ajv-formats && ajv validate -s data/prompts/schema.json -d \"data/prompts/PROMPT-*.json\" -c ajv-formats && ajv validate -s data/snippets/schema.json -d \"data/snippets/SNIP-*.json\" -c ajv-formats",
+    "test": "echo \"Run validation scripts\" && exit 0"
+  },
+  "keywords": [
+    "security",
+    "application-security",
+    "appsec",
+    "vulnerabilities",
+    "ai-security",
+    "secure-coding"
+  ],
+  "author": "Realnirmalkc",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "ajv": "^8.12.0",
+    "ajv-cli": "^5.0.0",
+    "ajv-formats": "^3.0.1",
+    "gray-matter": "^4.0.3",
+    "marked": "^11.0.0",
+    "tsx": "^4.6.0",
+    "typescript": "^5.3.0",
+    "undici": "^6.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

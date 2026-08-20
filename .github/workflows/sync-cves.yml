@@ -1,0 +1,83 @@
+name: Sync CVEs
+
+on:
+  schedule:
+    - cron: '0 3 * * *'  # Daily at 3 AM UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days back to fetch'
+        required: false
+        default: '7'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    name: Sync CVEs from NVD
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./scripts
+
+      - name: Run CVE sync
+        run: npx tsx scripts/sync-cves.ts --days=${{ github.event.inputs.days || '7' }}
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet data/vulnerabilities/; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            git diff --stat data/vulnerabilities/
+          fi
+
+      - name: Create Pull Request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore: sync latest CVEs from NVD'
+          title: 'chore: sync latest CVEs from NVD'
+          body: |
+            Automated CVE sync from NVD (National Vulnerability Database).
+
+            This PR adds/updates vulnerability records based on the latest CVE data.
+            Each record includes:
+            - CVE ID and description
+            - CVSS vector and severity
+            - CWE mappings
+            - Affected code patterns for common languages
+            - Secure fix patterns
+            - Test cases for validation
+            - AI prompts for generation and review
+
+            Please review the changes before merging.
+          branch: cve-sync-${{ github.run_id }}
+          labels: automated, cve-sync, needs-review
+          reviewers: Realnirmalkc
+          draft: false
+
+      - name: Generate index
+        run: |
+          # Generate search index for the site
+          npx tsx scripts/build-site.ts

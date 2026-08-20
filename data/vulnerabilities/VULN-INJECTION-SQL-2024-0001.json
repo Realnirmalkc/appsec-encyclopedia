@@ -1,0 +1,85 @@
+{
+  "id": "VULN-INJECTION-SQL-2024-0001",
+  "title": "SQL Injection via String Concatenation in Authentication",
+  "category": "injection-sql",
+  "severity": "critical",
+  "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "cwe_ids": ["CWE-89", "CWE-564"],
+  "cve_ids": [],
+  "description": "User-controlled input concatenated directly into SQL query string in login endpoint, allowing authentication bypass, data exfiltration, and potential RCE.",
+  "affected_patterns": [
+    {
+      "language": "python",
+      "pattern": "f\"SELECT * FROM users WHERE email = '{email}'\"",
+      "description": "f-string concatenation in raw SQL"
+    },
+    {
+      "language": "javascript",
+      "pattern": "`SELECT * FROM users WHERE email = '${email}'`",
+      "description": "Template literal concatenation"
+    },
+    {
+      "language": "go",
+      "pattern": "fmt.Sprintf(\"SELECT * FROM users WHERE email = '%s'\", email)",
+      "description": "Sprintf with user input"
+    },
+    {
+      "language": "java",
+      "pattern": "\"SELECT * FROM users WHERE email = '\" + email + \"'\"",
+      "description": "String concatenation"
+    }
+  ],
+  "fix_pattern": {
+    "language": "python",
+    "code": "stmt = text(\"SELECT * FROM users WHERE email = :email\")\nresult = session.execute(stmt, {\"email\": email}).fetchone()",
+    "explanation": "Use parameterized queries with named bind parameters. The database driver handles escaping and type safety."
+  },
+  "test_cases": [
+    {
+      "name": "Classic authentication bypass",
+      "language": "python",
+      "code": "response = client.post('/api/auth/login', json={'email': \"admin' --\", 'password': 'anything'})",
+      "expected_result": "blocked"
+    },
+    {
+      "name": "Union-based data exfiltration",
+      "language": "python",
+      "code": "response = client.post('/api/auth/login', json={'email': \"' UNION SELECT 1,2,3,4--\", 'password': 'x'})",
+      "expected_result": "blocked"
+    },
+    {
+      "name": "Time-based blind injection",
+      "language": "python",
+      "code": "response = client.post('/api/auth/login', json={'email': \"' AND pg_sleep(5)--\", 'password': 'x'})",
+      "expected_result": "blocked"
+    },
+    {
+      "name": "Valid login still works",
+      "language": "python",
+      "code": "response = client.post('/api/auth/login', json={'email': 'user@example.com', 'password': 'correct_password'})",
+      "expected_result": "safe"
+    }
+  ],
+  "references": [
+    { "title": "OWASP SQL Injection", "url": "https://owasp.org/www-community/attacks/SQL_Injection", "type": "owasp" },
+    { "title": "PortSwigger SQL Injection Labs", "url": "https://portswigger.net/web-security/sql-injection", "type": "portswigger" },
+    { "title": "Bobby Tables - Parameterized Queries", "url": "https://bobby-tables.com/", "type": "tool" }
+  ],
+  "tags": ["authentication", "login", "bypass", "data-exfiltration", "rce"],
+  "difficulty": "beginner",
+  "ai_prompts": [
+    {
+      "name": "Secure Login Implementation",
+      "prompt": "Write a secure login function in Python/FastAPI using parameterized queries with SQLAlchemy. Include input validation (email format, password strength), rate limiting (5/min), bcrypt password verification, and JWT token generation (15min access, 7d refresh rotation). Generate tests for SQLi payloads.",
+      "use_case": "generation"
+    },
+    {
+      "name": "SQLi Code Review",
+      "prompt": "Review this authentication code for SQL injection. Check for string concatenation in queries, raw SQL with user input, ORM raw() methods. For each finding: file, line, vulnerable pattern, exploit scenario, fix.",
+      "use_case": "review"
+    }
+  ],
+  "created_at": "2024-01-15T10:00:00Z",
+  "updated_at": "2024-01-15T10:00:00Z",
+  "version": 1
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Code Snippet Pair (Vulnerable → Secure)",
+  "type": "object",
+  "required": ["id", "vulnerability_id", "language", "vulnerable_code", "secure_code", "explanation", "test_code", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SNIP-[A-Z0-9_-]+-\\d{4}-\\d{4}$"
+    },
+    "vulnerability_id": {
+      "type": "string",
+      "pattern": "^VULN-[A-Z0-9_-]+-\\d{4}-\\d{4}$"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "python", "javascript", "typescript", "go", "java", "kotlin",
+        "php", "csharp", "ruby", "rust", "swift", "dart"
+      ]
+    },
+    "framework": { "type": "string" },
+    "vulnerable_code": { "type": "string" },
+    "secure_code": { "type": "string" },
+    "explanation": { "type": "string" },
+    "test_code": { "type": "string" },
+    "test_framework": { "type": "string" },
+    "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

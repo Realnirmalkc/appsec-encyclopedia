@@ -1,0 +1,23 @@
+<footer class="md-footer" aria-labelledby="footer-label">
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-copyright">
+      <div class="watermark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Built with <span style="color: var(--md-accent-fg-color);">❤️</span> by <a href="https://github.com/Realnirmalkc" target="_blank" rel="noopener">Realnirmalkc</a></span>
+        <span style="color: var(--md-default-fg-color--lighter);">|</span>
+        <a href="https://github.com/Realnirmalkc/appsec-encyclopedia" target="_blank" rel="noopener">Source</a>
+        <span style="color: var(--md-default-fg-color--lighter);">|</span>
+        <a href="https://twitter.com/Realnirmalkc" target="_blank" rel="noopener">@Realnirmalkc</a>
+      </div>
+      <div class="md-footer-copyright__highlight">
+        {% if config.copyright %}
+          {{ config.copyright }}
+        {% else %}
+          &copy; {{ build.date.year }} {{ config.site_author }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
